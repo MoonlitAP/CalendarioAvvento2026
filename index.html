@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Calendario dell’Avvento 2026 – Riserva Alto Molise</title>
+
+    <meta name="description" content="24 giorni alla scoperta della Riserva della Biosfera UNESCO Collemeluccio-Montedimezzo – Alto Molise. Un progetto della Consulta Giovanile della Riserva Alto Molise.">
+
+    <!-- FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body class="home">
+
+    <!-- =========================================
+         POPUP DI BENVENUTO E INFORMATIVA
+    ========================================== -->
+
+    <div id="consent-popup" class="popup hidden">
+
+        <div class="popup-box">
+
+            <h2>🎄 Benvenuto nel Calendario dell’Avvento 2026! 🎄</h2>
+
+            <p>
+                Quest’anno il Natale ci accompagna in un viaggio speciale
+                di 24 giorni alla scoperta della
+                <strong>Riserva della Biosfera Collemeluccio-Montedimezzo – Alto Molise</strong>.
+            </p>
+
+            <p>
+                Ogni giorno, una nuova casella da aprire,
+                una curiosità da scoprire e una storia da raccontare.
+                Esploreremo insieme i nostri sette borghi,
+                le bellezze naturali, le tradizioni, la cultura
+                e le ricchezze che rendono unico il nostro territorio.
+            </p>
+
+            <p>
+                Un’iniziativa della
+                <strong>Consulta Giovanile della Riserva Alto Molise</strong>,
+                nata per conoscere, valorizzare e custodire
+                il patrimonio che ci unisce.
+            </p>
+
+            <p>
+                <strong>
+                    ✨ Sette comuni, un territorio,
+                    tante storie da scoprire!
+                </strong>
+            </p>
+
+            <p class="privacy-note">
+                Il sito utilizza la memoria locale del browser
+                (localStorage) per personalizzare la tua esperienza
+                di navigazione e memorizzare il nome inserito.
+            </p>
+
+            <p>
+                <a href="tem_cond/terms.html"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    📄 Termini e Condizioni
+                </a>
+
+                <br>
+
+                <a href="privacy/privacy.html"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    🔒 Informativa Privacy
+                </a>
+            </p>
+
+            <button id="accept-btn" type="button">
+                Accetto
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         HOMEPAGE
+    ========================================== -->
+
+    <main class="overlay">
+
+        <div class="home-content">
+
+            <!-- COPERTINA -->
+
+            <img src="immagini/copertina/cover.jpg"
+                 alt="Calendario dell’Avvento 2026 – Riserva Alto Molise"
+                 class="cover-img">
+
+            <!-- PULSANTI -->
+
+            <div class="home-actions">
+
+                <a href="calendario.html" class="btn-enter">
+                    ENTRA
+                </a>
+
+                <button class="btn-name"
+                        type="button"
+                        onclick="apriPopupNome()">
+
+                    ✏️ Cambia nome
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="home-footer">
+
+        <p>
+            Un’iniziativa della Consulta Giovanile
+            della Riserva Alto Molise
+        </p>
+
+        <nav class="footer-links" aria-label="Informazioni legali">
+
+            <a href="tem_cond/terms.html">
+                Termini e Condizioni
+            </a>
+
+            <span aria-hidden="true">·</span>
+
+            <a href="privacy/privacy.html">
+                Privacy
+            </a>
+
+        </nav>
+
+    </footer>
+
+
+    <!-- =========================================
+         POPUP INSERIMENTO NOME
+    ========================================== -->
+
+    <div id="name-popup" class="name-popup hidden">
+
+        <div class="popup-box">
+
+            <h2>🎄 Benvenuto!</h2>
+
+            <p>
+                Inserisci il tuo nome e preparati a vivere
+                la magia del Natale alla scoperta dell’Alto Molise!
+            </p>
+
+            <input id="input-nome"
+                   type="text"
+                   placeholder="Il tuo nome o pseudonimo"
+                   aria-label="Il tuo nome o pseudonimo"
+                   maxlength="40">
+
+            <button id="btn-salva-nome" type="button">
+                Salva
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

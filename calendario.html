@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#8b091a">
+
+    <title>Calendario dell’Avvento 2026 – Riserva Alto Molise</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/calendario.css">
+
+    <script defer src="js/calendario.js"></script>
+</head>
+
+<body class="calendar">
+
+    <!-- NEVE ANIMATA -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+
+    <!-- NAVIGAZIONE -->
+    <nav class="top-nav">
+
+        <a href="index.html" class="nav-button">
+            ← Home
+        </a>
+
+        <button id="btn-cambia-nome"
+                class="nav-button"
+                type="button">
+            ✏️ Cambia nome
+        </button>
+
+    </nav>
+
+
+    <!-- INTESTAZIONE -->
+    <header class="calendar-header">
+
+        <p class="organizzazione">
+            Consulta Giovanile della Riserva Alto Molise
+        </p>
+
+        <h1>Calendario dell’Avvento</h1>
+
+        <div class="anno">2026</div>
+
+        <div class="decorazione" aria-hidden="true">
+            ─── ✦ ───
+        </div>
+
+        <p class="sottotitolo">
+            Alla scoperta della Riserva della Biosfera
+            Collemeluccio-Montedimezzo – Alto Molise
+        </p>
+
+    </header>
+
+
+    <!-- CONTENUTO PRINCIPALE -->
+    <main class="calendar-main">
+
+        <!-- BENVENUTO PERSONALIZZATO -->
+        <section class="welcome-section">
+
+            <p id="saluto" class="saluto"></p>
+
+            <p id="messaggio-giornaliero"
+               class="messaggio-giornaliero">
+            </p>
+
+        </section>
+
+
+        <!-- AVANZAMENTO -->
+        <section class="progress-section"
+                 aria-label="Avanzamento del tuo viaggio">
+
+            <div class="progress-header">
+
+                <span>🌟 Il tuo viaggio nell’Alto Molise</span>
+
+                <span id="progress-count">0/24</span>
+
+            </div>
+
+            <progress id="progress-bar"
+                      value="0"
+                      max="24"
+                      aria-label="Caselle esplorate">
+            </progress>
+
+            <p id="progress-text">
+                La tua avventura sta per iniziare!
+            </p>
+
+        </section>
+
+
+        <!-- DATA -->
+        <p id="messaggio-data" class="messaggio-data"></p>
+
+
+        <!-- GRIGLIA DEL CALENDARIO -->
+        <section class="calendar-grid"
+                 id="calendar-grid"
+                 aria-label="Le 24 caselle dell’Avvento">
+        </section>
+
+
+        <!-- LEGENDA -->
+        <div class="legenda">
+
+            <span>🎁 Disponibile</span>
+
+            <span>✨ Casella di oggi</span>
+
+            <span>✓ Esplorata</span>
+
+            <span>🔒 In attesa</span>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="calendar-footer">
+
+        <p class="footer-slogan">
+            Sette comuni, un territorio,
+            tante storie da scoprire!
+        </p>
+
+        <p>
+            Consulta Giovanile della Riserva Alto Molise
+        </p>
+
+        <p>
+            Progetto culturale senza scopo di lucro.
+        </p>
+
+        <p>
+            <a href="tem_cond/terms.html">
+                Termini e Condizioni
+            </a>
+
+            ·
+
+            <a href="privacy/privacy.html">
+                Privacy
+            </a>
+        </p>
+
+        <p>© 2026</p>
+
+    </footer>
+
+
+    <!-- POPUP COUNTDOWN -->
+    <dialog id="countdown-popup" class="popup">
+
+        <div class="popup-content">
+
+            <div class="popup-icon" aria-hidden="true">
+                🎁
+            </div>
+
+            <h2 id="countdown-title">
+                Non sbirciare!
+            </h2>
+
+            <p id="countdown-message">
+                Un nuovo tesoro dell’Alto Molise
+                ti aspetta dietro questa casella...
+            </p>
+
+            <p id="countdown-date"
+               class="countdown-date">
+            </p>
+
+            <div class="countdown-grid"
+                 id="countdown-grid">
+
+                <div class="countdown-item">
+                    <strong id="countdown-days">00</strong>
+                    <span>Giorni</span>
+                </div>
+
+                <div class="countdown-item">
+                    <strong id="countdown-hours">00</strong>
+                    <span>Ore</span>
+                </div>
+
+                <div class="countdown-item">
+                    <strong id="countdown-minutes">00</strong>
+                    <span>Minuti</span>
+                </div>
+
+                <div class="countdown-item">
+                    <strong id="countdown-seconds">00</strong>
+                    <span>Secondi</span>
+                </div>
+
+            </div>
+
+            <p id="countdown-note" class="popup-note">
+                La magia richiede un pizzico di pazienza! ✨
+            </p>
+
+            <button id="close-countdown"
+                    class="popup-button"
+                    type="button">
+                Torna al calendario
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- POPUP CAMBIA NOME -->
+    <dialog id="name-popup" class="popup">
+
+        <form id="name-form" class="popup-content">
+
+            <div class="popup-icon" aria-hidden="true">
+                🎅
+            </div>
+
+            <h2>Come ti chiami?</h2>
+
+            <p>
+                Personalizza il tuo viaggio natalizio!
+            </p>
+
+            <label for="input-nome" class="sr-only">
+                Nome o pseudonimo
+            </label>
+
+            <input id="input-nome"
+                   type="text"
+                   placeholder="Il tuo nome o pseudonimo"
+                   maxlength="40"
+                   autocomplete="off"
+                   required>
+
+            <button class="popup-button" type="submit">
+                Salva nome
+            </button>
+
+            <button id="close-name"
+                    class="secondary-button"
+                    type="button">
+                Annulla
+            </button>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- POPUP CONTENUTO IN PREPARAZIONE -->
+    <dialog id="preparation-popup" class="popup">
+
+        <div class="popup-content">
+
+            <div class="popup-icon" aria-hidden="true">
+                🛠️
+            </div>
+
+            <h2>Una sorpresa in preparazione!</h2>
+
+            <p>
+                Gli aiutanti di Babbo Natale stanno
+                ancora lavorando a questa casella.
+            </p>
+
+            <p>Torna a trovarci presto! 🎄</p>
+
+            <button id="close-preparation"
+                    class="popup-button"
+                    type="button">
+                Torna al calendario
+            </button>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>

@@ -1,0 +1,780 @@
+
+/* ============================================================
+   🎄 CALENDARIO DELL'AVVENTO 2026
+   Consulta Giovanile della Riserva Alto Molise
+============================================================ */
+
+
+/* ============================================================
+   1. VARIABILI E STILE GENERALE
+============================================================ */
+
+:root {
+    --rosso: #8b091a;
+    --rosso-scuro: #650410;
+    --rosso-chiaro: #a52b3c;
+    --oro: #d4af37;
+    --oro-chiaro: #f5dfac;
+    --bianco: #ffffff;
+    --crema: #fff8eb;
+    --verde: #315a40;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body.calendar {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Ubuntu', Arial, sans-serif;
+    color: var(--bianco);
+    background: radial-gradient(
+        ellipse at top,
+        var(--rosso),
+        var(--rosso-scuro)
+    );
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--oro);
+    outline-offset: 4px;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+
+/* ============================================================
+   2. NAVIGAZIONE SUPERIORE
+============================================================ */
+
+.top-nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 22px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.nav-button {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--oro-chiaro);
+    border: 1px solid rgba(245, 223, 172, 0.5);
+    border-radius: 30px;
+    padding: 10px 18px;
+    text-decoration: none;
+    font-size: 13px;
+    transition: background 0.2s ease;
+}
+
+.nav-button:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* ============================================================
+   3. INTESTAZIONE
+============================================================ */
+
+.calendar-header {
+    position: relative;
+    text-align: center;
+    padding: 15px 20px 25px;
+}
+
+.organizzazione {
+    color: var(--oro-chiaro);
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    line-height: 1.6;
+}
+
+.calendar-header h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 65px);
+    font-weight: normal;
+    margin: 22px 0 0;
+}
+
+.anno {
+    font-family: Georgia, serif;
+    font-size: clamp(65px, 9vw, 105px);
+    color: var(--oro-chiaro);
+    line-height: 1.2;
+    text-shadow: 0 3px 20px rgba(212, 175, 55, 0.2);
+}
+
+.decorazione {
+    color: var(--oro);
+    font-size: 22px;
+    letter-spacing: 4px;
+    margin: 10px 0;
+}
+
+.sottotitolo {
+    max-width: 650px;
+    margin: 15px auto 0;
+    color: var(--oro-chiaro);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   4. CONTENUTO PRINCIPALE
+============================================================ */
+
+.calendar-main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 25px;
+    position: relative;
+}
+
+
+/* ============================================================
+   5. BENVENUTO PERSONALIZZATO
+============================================================ */
+
+.welcome-section {
+    max-width: 750px;
+    margin: 10px auto 30px;
+    padding: 10px 15px;
+    text-align: center;
+}
+
+.saluto {
+    font-size: clamp(24px, 4vw, 34px);
+    font-weight: 700;
+    margin: 10px 0 15px;
+    overflow-wrap: anywhere;
+}
+
+.messaggio-giornaliero {
+    font-size: clamp(15px, 2vw, 18px);
+    line-height: 1.7;
+    margin: 0;
+    color: var(--crema);
+}
+
+
+/* ============================================================
+   6. BARRA DI AVANZAMENTO
+============================================================ */
+
+.progress-section {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(212, 175, 55, 0.5);
+    border-radius: 16px;
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: var(--oro-chiaro);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+#progress-count {
+    white-space: nowrap;
+}
+
+#progress-bar {
+    display: block;
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.15);
+    color: var(--oro);
+}
+
+#progress-bar::-webkit-progress-bar {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+}
+
+#progress-bar::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        var(--oro),
+        var(--oro-chiaro)
+    );
+    border-radius: 20px;
+}
+
+#progress-bar::-moz-progress-bar {
+    background: linear-gradient(
+        90deg,
+        var(--oro),
+        var(--oro-chiaro)
+    );
+    border-radius: 20px;
+}
+
+#progress-text {
+    margin: 12px 0 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   7. MESSAGGIO DELLA DATA
+============================================================ */
+
+.messaggio-data {
+    text-align: center;
+    color: var(--oro-chiaro);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 20px 0 25px;
+}
+
+
+/* ============================================================
+   8. GRIGLIA DEL CALENDARIO
+============================================================ */
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* ============================================================
+   9. CASELLE
+============================================================ */
+
+.casella {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--oro);
+    border-radius: 14px;
+    background: var(--rosso-chiaro);
+    color: var(--crema);
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+    isolation: isolate;
+}
+
+.casella:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.casella:active {
+    transform: scale(0.97);
+}
+
+.casella.bloccata {
+    background: linear-gradient(
+        145deg,
+        #9b2535,
+        #740c1b
+    );
+}
+
+.casella.disponibile {
+    background: linear-gradient(
+        145deg,
+        #46744f,
+        var(--verde)
+    );
+}
+
+.casella.oggi {
+    background: linear-gradient(
+        145deg,
+        #fff1c8,
+        #d9b866
+    );
+    color: var(--rosso-scuro);
+    border: 3px solid var(--oro);
+    animation: today-glow 3s ease-in-out infinite;
+}
+
+.casella.esplorata {
+    border-color: var(--oro-chiaro);
+}
+
+
+/* ============================================================
+   10. CONTENUTO ALTERNATIVO DELLE CASELLE
+============================================================ */
+
+.casella-decorazione {
+    font-size: clamp(24px, 4vw, 42px);
+    line-height: 1;
+}
+
+.numero {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 5vw, 58px);
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+.casella-stato {
+    position: absolute;
+    right: 7px;
+    bottom: 7px;
+    min-width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    border-radius: 50%;
+    background: rgba(70, 5, 15, 0.8);
+    color: white;
+    font-size: 14px;
+    z-index: 3;
+}
+
+.casella.esplorata .casella-stato {
+    background: var(--verde);
+    color: white;
+}
+
+
+/* ============================================================
+   11. IMMAGINI PERSONALIZZATE
+============================================================ */
+
+.casella-immagine {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 2;
+}
+
+.casella.con-immagine .numero,
+.casella.con-immagine .casella-decorazione {
+    visibility: hidden;
+}
+
+.casella.bloccata.con-immagine .casella-immagine {
+    filter: brightness(0.85);
+}
+
+.casella.oggi.con-immagine .casella-immagine {
+    filter: brightness(1.05);
+}
+
+
+/* ============================================================
+   12. LEGENDA
+============================================================ */
+
+.legenda {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px 25px;
+    margin: 30px 0;
+    font-size: 13px;
+    color: var(--oro-chiaro);
+}
+
+
+/* ============================================================
+   13. FOOTER
+============================================================ */
+
+.calendar-footer {
+    position: relative;
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.footer-slogan {
+    color: var(--oro-chiaro);
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 25px;
+}
+
+.calendar-footer a {
+    color: var(--oro-chiaro);
+    text-decoration: none;
+}
+
+.calendar-footer a:hover {
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   14. POPUP GENERALI
+============================================================ */
+
+.popup {
+    width: calc(100% - 30px);
+    max-width: 470px;
+    max-height: 90dvh;
+    padding: 0;
+    border: 2px solid var(--oro);
+    border-radius: 22px;
+    background: var(--rosso-scuro);
+    color: var(--bianco);
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+    overflow-y: auto;
+}
+
+.popup::backdrop {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.popup[open] {
+    animation: popup-enter 0.3s ease-out;
+}
+
+.popup-content {
+    padding: 30px 24px;
+    text-align: center;
+}
+
+.popup-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.popup-content h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    color: var(--oro-chiaro);
+    margin: 10px 0 15px;
+}
+
+.popup-content p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.popup-note {
+    color: var(--oro-chiaro);
+}
+
+.popup-button {
+    display: block;
+    width: 100%;
+    padding: 13px 20px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 30px;
+    background: var(--oro-chiaro);
+    color: var(--rosso-scuro);
+    font-size: 15px;
+    font-weight: bold;
+    transition: background 0.2s ease;
+}
+
+.popup-button:hover {
+    background: var(--bianco);
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--oro-chiaro);
+    border: none;
+    margin-top: 15px;
+    padding: 8px;
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   15. COUNTDOWN
+============================================================ */
+
+.countdown-date {
+    color: var(--oro-chiaro);
+    font-weight: bold;
+}
+
+.countdown-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin: 25px 0;
+}
+
+.countdown-grid[hidden] {
+    display: none;
+}
+
+.countdown-item {
+    padding: 14px 4px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    border-radius: 12px;
+}
+
+.countdown-item strong {
+    display: block;
+    color: var(--oro-chiaro);
+    font-size: clamp(23px, 5vw, 32px);
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-item span {
+    display: block;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+
+/* ============================================================
+   16. INPUT CAMBIA NOME
+============================================================ */
+
+#input-nome {
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border: 2px solid var(--oro);
+    border-radius: 10px;
+    background: var(--crema);
+    color: var(--rosso-scuro);
+    font-size: 16px;
+    text-align: center;
+}
+
+
+/* ============================================================
+   17. NEVE ANIMATA
+============================================================ */
+
+#snow-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: white;
+    opacity: 0.5;
+    animation-name: snowfall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+
+/* ============================================================
+   18. ANIMAZIONI
+============================================================ */
+
+@keyframes snowfall {
+    from {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+    }
+
+    to {
+        transform: translate3d(
+            var(--drift),
+            110vh,
+            0
+        ) rotate(360deg);
+    }
+}
+
+@keyframes today-glow {
+    0%, 100% {
+        box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(212, 175, 55, 0.8);
+    }
+}
+
+@keyframes popup-enter {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* ============================================================
+   19. TABLET
+============================================================ */
+
+@media (max-width: 900px) {
+
+    .calendar-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+}
+
+
+/* ============================================================
+   20. SMARTPHONE
+============================================================ */
+
+@media (max-width: 600px) {
+
+    .top-nav {
+        padding: 15px;
+    }
+
+    .nav-button {
+        font-size: 12px;
+        padding: 9px 13px;
+    }
+
+    .calendar-header {
+        padding: 10px 15px 20px;
+    }
+
+    .organizzazione {
+        font-size: 10px;
+        letter-spacing: 1.3px;
+    }
+
+    .sottotitolo {
+        font-size: 13px;
+    }
+
+    .calendar-main {
+        padding: 0 15px;
+    }
+
+    .welcome-section {
+        padding: 5px;
+        margin-bottom: 22px;
+    }
+
+    .calendar-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .casella {
+        border-radius: 10px;
+        gap: 5px;
+    }
+
+    .casella-stato {
+        min-width: 23px;
+        height: 23px;
+        font-size: 12px;
+        right: 5px;
+        bottom: 5px;
+    }
+
+    .progress-section {
+        padding: 15px;
+    }
+
+    .progress-header {
+        font-size: 12px;
+    }
+
+    .legenda {
+        font-size: 11px;
+        gap: 10px 15px;
+    }
+
+    .popup-content {
+        padding: 25px 18px;
+    }
+
+}
+
+
+/* ============================================================
+   21. ACCESSIBILITÀ – MOVIMENTO RIDOTTO
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    #snow-container {
+        display: none;
+    }
+
+    .casella,
+    .casella.oggi,
+    .popup[open] {
+        animation: none;
+        transition: none;
+    }
+
+    .casella:hover {
+        transform: none;
+    }
+
+}

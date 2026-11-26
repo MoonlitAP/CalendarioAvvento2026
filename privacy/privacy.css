@@ -1,0 +1,141 @@
+
+/* =====================================================================
+   INFORMATIVA PRIVACY
+   Calendario dell'Avvento 2026
+===================================================================== */
+
+:root {
+    --rosso-natale: #7b0412;
+    --rosso-hover: #b71c1c;
+    --oro: #d4af37;
+    --sfondo: #faf8f5;
+    --testo: #222222;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Ubuntu", Arial, sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+    background-color: var(--sfondo);
+    color: var(--testo);
+    line-height: 1.7;
+}
+
+main {
+    max-width: 900px;
+    margin: auto;
+    background-color: #ffffff;
+    padding: 45px;
+    border-radius: 15px;
+    border-top: 6px solid var(--rosso-natale);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+h1 {
+    text-align: center;
+    font-size: 32px;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--rosso-natale);
+}
+
+.subtitle {
+    text-align: center;
+    color: #666666;
+    margin-bottom: 40px;
+    padding-bottom: 25px;
+    border-bottom: 2px solid var(--oro);
+}
+
+h2 {
+    font-size: 20px;
+    color: var(--rosso-natale);
+    margin-top: 30px;
+    margin-bottom: 12px;
+}
+
+h3 {
+    font-size: 17px;
+    color: var(--rosso-natale);
+    margin-top: 20px;
+}
+
+p, ul {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+ul {
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
+a {
+    color: var(--rosso-natale);
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.footer-text {
+    margin-top: 40px;
+    padding-top: 25px;
+    border-top: 1px solid #dddddd;
+    text-align: center;
+    font-size: 14px;
+    color: #666666;
+}
+
+.navigation {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.btn-back {
+    display: inline-block;
+    background-color: var(--rosso-natale);
+    color: #ffffff;
+    padding: 12px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.btn-back:hover {
+    background-color: var(--rosso-hover);
+}
+
+/* ==================== VERSIONE MOBILE ==================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    main {
+        padding: 25px 20px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    h3 {
+        font-size: 16px;
+    }
+
+    p, ul {
+        font-size: 15px;
+    }
+}
